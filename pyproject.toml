@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ci-doctor"
+version = "0.1.0"
+description = "A local-only CLI tool that diagnoses common Android CI build failures from log files."
+requires-python = ">=3.9"
+license = "MIT"
+authors = [
+    {name = "Jahid Hassan"},
+]
+
+[project.scripts]
+ci-doctor = "ci_doctor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
