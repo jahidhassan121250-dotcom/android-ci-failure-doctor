@@ -43,6 +43,7 @@ def detect_missing_sdk_or_build_tools(log_text):
         r"Failed to find target",
         r"Please install.*SDK",
         r"Could not find.*build-tools",
+        r"Failed to find package",
     ]
     for pattern in patterns:
         for match in re.finditer(pattern, log_text, re.IGNORECASE):
