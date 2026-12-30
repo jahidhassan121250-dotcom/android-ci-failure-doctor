@@ -29,6 +29,12 @@ class TestRules(unittest.TestCase):
         categories = {f["category"] for f in findings}
         self.assertIn("gradle_wrapper", categories)
 
+    def test_missing_sdkmanager_package(self):
+        log = "Warning: Failed to find package 'tools'\\n"
+        findings = analyze(log)
+        categories = {f["category"] for f in findings}
+        self.assertIn("missing_sdk", categories)
+
     def test_clean_log(self):
         log = "BUILD SUCCESSFUL in 42s\n58 actionable tasks: 12 executed, 46 up-to-date\n"
         findings = analyze(log)
